@@ -1,0 +1,1100 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<title>داوری تحقیق‌های دیپ‌سیک</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#F7F4EC">
+<style>
+  @font-face {
+    font-family: 'Vazirmatn';
+    src: url('https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/fonts/webfont/woff2/Vazirmatn-Regular.woff2') format('woff2');
+    font-weight: 400;
+    font-display: swap;
+  }
+  @font-face {
+    font-family: 'Vazirmatn';
+    src: url('https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/fonts/webfont/woff2/Vazirmatn-Medium.woff2') format('woff2');
+    font-weight: 600;
+    font-display: swap;
+  }
+  @font-face {
+    font-family: 'Vazirmatn';
+    src: url('https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/fonts/webfont/woff2/Vazirmatn-Bold.woff2') format('woff2');
+    font-weight: 700 800;
+    font-display: swap;
+  }
+
+  :root{
+    --cream:#F7F4EC;
+    --white:#FFFFFF;
+    --silver:#E7E9EC;
+    --silver-2:#DADEE2;
+    --ink:#22262E;
+    --ink-soft:#5B6270;
+    --gold:#AD8A52;
+    --gold-soft:#E8DCC4;
+    --line:#DFE2E6;
+    --radius-lg: 40px;
+    --radius-xl: 999px;
+    --shadow: 0 20px 50px -25px rgba(34,38,46,0.25);
+    --shadow-sm: 0 8px 20px -12px rgba(34,38,46,0.18);
+  }
+
+  *{ box-sizing:border-box; margin:0; padding:0; }
+
+  html,body{
+    width:100%;
+    min-height:100vh;
+    background:
+      radial-gradient(circle at 15% -10%, #FFFFFF 0%, transparent 40%),
+      radial-gradient(circle at 85% 0%, #FFFFFF 0%, transparent 35%),
+      linear-gradient(180deg, var(--cream) 0%, #F1EEE5 100%);
+    font-family: 'Vazirmatn','Segoe UI',Tahoma,sans-serif;
+    color:var(--ink);
+    overflow-x:hidden;
+    position:relative;
+  }
+
+  /* ===== decorative circles ===== */
+  .deco{ position:absolute; border-radius:50%; pointer-events:none; z-index:0; }
+  .deco-1{ width:520px; height:520px; top:-220px; right:-160px; background:radial-gradient(circle at 30% 30%, #FFFFFF, var(--silver) 70%); opacity:.8; }
+  .deco-2{ width:340px; height:340px; bottom:-140px; left:-120px; background:radial-gradient(circle at 60% 40%, var(--gold-soft), transparent 70%); opacity:.7; }
+  .deco-3{ width:180px; height:180px; top:38%; left:-90px; border:2px solid var(--silver-2); background:transparent; }
+  .deco-4{ width:120px; height:120px; top:8%; left:6%; border:2px solid var(--gold-soft); background:transparent; }
+
+  .wrap{ position:relative; z-index:1; width:100%; max-width:1360px; margin:0 auto; padding:0 64px 100px; }
+
+  /* ===== header ===== */
+  header{
+    display:flex; align-items:center; justify-content:space-between;
+    padding:48px 0 36px;
+  }
+  .brand{ display:flex; align-items:center; gap:18px; }
+  .brand-mark{
+    width:56px; height:56px; border-radius:50%;
+    background:conic-gradient(from 220deg, var(--gold) 0deg, var(--gold-soft) 160deg, var(--white) 220deg, var(--silver) 360deg);
+    box-shadow: var(--shadow-sm);
+    position:relative;
+  }
+  .brand-mark::after{
+    content:''; position:absolute; inset:10px; border-radius:50%;
+    background:var(--cream);
+  }
+  .brand h1{ font-size:26px; font-weight:800; letter-spacing:-.5px; }
+  .brand p{ font-size:14px; color:var(--ink-soft); margin-top:2px; }
+
+  .status-pill{
+    display:flex; align-items:center; gap:10px;
+    background:var(--white); border:1px solid var(--line);
+    border-radius:var(--radius-xl);
+    padding:10px 22px;
+    box-shadow:var(--shadow-sm);
+    font-size:14px; color:var(--ink-soft); font-weight:600;
+  }
+  .status-dot{ width:9px; height:9px; border-radius:50%; background:var(--silver-2); transition:.3s; }
+  .status-pill.ready .status-dot{ background:var(--gold); box-shadow:0 0 0 5px var(--gold-soft); }
+
+  /* ===== upload stage ===== */
+  .stage{
+    display:grid;
+    grid-template-columns: 1fr 120px 1fr;
+    align-items:stretch;
+    gap:0;
+    margin-top:10px;
+  }
+
+  .file-col{
+    background:var(--white);
+    border:1px solid var(--line);
+    border-radius:var(--radius-lg);
+    padding:32px;
+    box-shadow:var(--shadow);
+    position:relative;
+    min-height:560px;
+    display:flex; flex-direction:column;
+  }
+  .file-col.right{ background:linear-gradient(180deg,#FFFFFF, #FBFAF6); }
+
+  .file-col .tag{
+    position:absolute; top:-16px;
+    width:56px; height:56px; border-radius:50%;
+    display:flex; align-items:center; justify-content:center;
+    font-weight:800; font-size:18px; color:#fff;
+    box-shadow:var(--shadow-sm);
+  }
+  .file-col.left .tag{ right:32px; background:linear-gradient(135deg,#3B3F4A,#22262E); }
+  .file-col.right .tag{ right:32px; background:linear-gradient(135deg,var(--gold),#8f6f3a); }
+
+  .file-col h2{ font-size:20px; font-weight:800; margin-bottom:6px; }
+  .file-col .sub{ font-size:13px; color:var(--ink-soft); margin-bottom:22px; }
+
+  .dropzone{
+    flex:1;
+    border:2px dashed var(--silver-2);
+    border-radius:28px;
+    display:flex; flex-direction:column; align-items:center; justify-content:center;
+    text-align:center;
+    gap:14px;
+    padding:24px;
+    cursor:pointer;
+    transition:.25s;
+    background:var(--cream);
+    position:relative;
+    overflow:hidden;
+  }
+  .dropzone:hover{ border-color:var(--gold); background:var(--gold-soft); }
+  .dropzone.filled{
+    border-style:solid; border-color:var(--line);
+    background:var(--white); cursor:default; padding:0;
+    overflow:hidden;
+  }
+  .dz-icon{
+    width:76px; height:76px; border-radius:50%;
+    background:var(--white); border:1px solid var(--line);
+    display:flex; align-items:center; justify-content:center;
+    box-shadow:var(--shadow-sm);
+  }
+  .dz-icon svg{ width:30px; height:30px; }
+  .dz-text{ font-size:15px; font-weight:700; }
+  .dz-sub{ font-size:12.5px; color:var(--ink-soft); }
+  .dz-btn{
+    margin-top:6px;
+    background:var(--ink); color:#fff; border:none;
+    padding:10px 26px; border-radius:var(--radius-xl);
+    font-size:13.5px; font-weight:700; cursor:pointer;
+  }
+
+  .preview-frame{
+    width:100%; height:100%; border-radius:26px; overflow:hidden;
+    display:flex; flex-direction:column;
+  }
+  .preview-frame .pv-bar{
+    display:flex; align-items:center; justify-content:space-between;
+    padding:12px 18px; background:var(--cream); border-bottom:1px solid var(--line);
+  }
+  .pv-name{ font-size:13px; font-weight:700; display:flex; align-items:center; gap:8px; }
+  .pv-name .dot{ width:8px; height:8px; border-radius:50%; background:#4CAF6D; }
+  .pv-remove{
+    background:var(--white); border:1px solid var(--line); border-radius:50%;
+    width:28px; height:28px; cursor:pointer; font-size:14px; color:var(--ink-soft);
+    display:flex; align-items:center; justify-content:center;
+  }
+  .pv-remove:hover{ background:#F6E4E4; color:#B23B3B; border-color:#EBC4C4; }
+  .pv-expand{
+    background:var(--white); border:1px solid var(--line); border-radius:50%;
+    width:28px; height:28px; cursor:pointer; font-size:14px; color:var(--ink-soft);
+    display:flex; align-items:center; justify-content:center;
+  }
+  .pv-expand:hover{ background:var(--gold-soft); color:var(--gold); border-color:var(--gold-soft); }
+  .preview-frame embed, .preview-frame iframe{
+    width:100%; flex:1; border:none; background:#525659;
+  }
+
+  input[type=file]{ display:none; }
+
+  /* center connector */
+  .connector{
+    display:flex; align-items:center; justify-content:center; position:relative;
+  }
+  .connector-inner{
+    width:120px; height:120px; border-radius:50%;
+    background:radial-gradient(circle at 35% 30%, #FFFFFF, var(--silver) 75%);
+    box-shadow:var(--shadow);
+    display:flex; align-items:center; justify-content:center;
+    font-size:13px; font-weight:800; color:var(--ink-soft);
+    text-align:center;
+    border:1px solid var(--line);
+  }
+  .connector::before, .connector::after{
+    content:''; position:absolute; width:1px; background:var(--silver-2);
+    height:38%; left:50%;
+  }
+  .connector::before{ top:0; }
+  .connector::after{ bottom:0; }
+
+  /* ===== criteria section ===== */
+  .criteria-section{
+    margin-top:56px;
+    background:var(--white);
+    border:1px solid var(--line);
+    border-radius:var(--radius-lg);
+    box-shadow:var(--shadow);
+    padding:44px 48px 40px;
+    position:relative;
+    overflow:hidden;
+  }
+  .criteria-section::before{
+    content:''; position:absolute; width:420px; height:420px; border-radius:50%;
+    background:radial-gradient(circle, var(--cream), transparent 70%);
+    top:-260px; left:50%; transform:translateX(-50%);
+    opacity:.7;
+  }
+
+  .criteria-head{ position:relative; text-align:center; margin-bottom:36px; }
+  .criteria-head .eyebrow{
+    display:inline-flex; align-items:center; gap:8px;
+    background:var(--cream); border:1px solid var(--line);
+    padding:7px 18px; border-radius:var(--radius-xl);
+    font-size:12.5px; font-weight:700; color:var(--gold); margin-bottom:14px;
+  }
+  .criteria-head .eyebrow::before{ content:''; width:7px; height:7px; border-radius:50%; background:var(--gold); }
+  .criteria-head h2{ font-size:28px; font-weight:800; }
+  .criteria-head p{ font-size:14px; color:var(--ink-soft); margin-top:8px; }
+
+  .criteria-grid{
+    position:relative;
+    display:grid;
+    grid-template-columns: 1fr 1fr;
+    gap:0 40px;
+  }
+  .criteria-grid .col-title{
+    display:flex; align-items:center; gap:12px;
+    padding-bottom:18px; margin-bottom:6px;
+    border-bottom:2px solid var(--line);
+  }
+  .col-title .badge{
+    width:34px; height:34px; border-radius:50%;
+    display:flex; align-items:center; justify-content:center;
+    color:#fff; font-weight:800; font-size:14px;
+  }
+  .col-title.left .badge{ background:linear-gradient(135deg,#3B3F4A,#22262E); }
+  .col-title.right .badge{ background:linear-gradient(135deg,var(--gold),#8f6f3a); }
+  .col-title span.name{ font-weight:800; font-size:15px; }
+  .col-title span.count{ margin-right:auto; font-size:12.5px; color:var(--ink-soft); font-weight:700; }
+
+  .crit-item{
+    display:flex; align-items:center; gap:14px;
+    padding:13px 6px;
+    border-bottom:1px solid #EFEFEF;
+    cursor:pointer;
+    user-select:none;
+  }
+  .crit-item:last-child{ border-bottom:none; }
+
+  .checkbox{
+    width:26px; height:26px; border-radius:50%;
+    border:2px solid var(--silver-2);
+    display:flex; align-items:center; justify-content:center;
+    flex-shrink:0;
+    transition:.18s;
+    background:#fff;
+  }
+  .checkbox svg{ width:13px; height:13px; opacity:0; transform:scale(.5); transition:.18s; }
+
+  .crit-list.left .checkbox.checked{ background:#22262E; border-color:#22262E; }
+  .crit-list.right .checkbox.checked{ background:var(--gold); border-color:var(--gold); }
+  .checkbox.checked svg{ opacity:1; transform:scale(1); stroke:#fff; }
+
+  .crit-label{ font-size:14.5px; font-weight:600; color:var(--ink); }
+  .crit-item.on .crit-label{ color:var(--ink); }
+  .crit-item:not(.on) .crit-label{ color:var(--ink-soft); }
+
+  /* ===== verdict button ===== */
+  .verdict-cta{
+    display:flex; justify-content:center; margin-top:40px;
+  }
+  .verdict-btn{
+    background:var(--ink); color:#fff; border:none;
+    padding:18px 52px; border-radius:var(--radius-xl);
+    font-size:16px; font-weight:800; cursor:pointer;
+    box-shadow:var(--shadow);
+    display:flex; align-items:center; gap:12px;
+    transition:.2s;
+  }
+  .verdict-btn:hover{ transform:translateY(-2px); box-shadow:0 26px 50px -22px rgba(34,38,46,0.4); }
+  .verdict-btn:disabled{
+    background:var(--silver-2); color:var(--ink-soft); cursor:not-allowed;
+    box-shadow:none; transform:none;
+  }
+  .verdict-btn .circle-ico{
+    width:26px; height:26px; border-radius:50%; background:var(--gold);
+    display:flex; align-items:center; justify-content:center;
+  }
+  .verdict-btn .circle-ico svg{ width:13px; height:13px; }
+
+  /* ===== result modal ===== */
+  .overlay{
+    position:fixed; inset:0; background:rgba(34,38,46,0.55);
+    backdrop-filter: blur(6px);
+    display:flex; align-items:center; justify-content:center;
+    z-index:50; opacity:0; pointer-events:none; transition:.3s;
+  }
+  .overlay.show{ opacity:1; pointer-events:all; }
+
+  .result-card{
+    width:760px; max-height:86vh; overflow-y:auto;
+    background:var(--white); border-radius:44px;
+    box-shadow:0 40px 90px -30px rgba(0,0,0,0.45);
+    padding:52px 56px 44px;
+    position:relative;
+    transform:scale(.94) translateY(10px);
+    transition:.3s;
+  }
+  .overlay.show .result-card{ transform:scale(1) translateY(0); }
+
+  .result-card .ring{
+    position:absolute; width:280px; height:280px; border-radius:50%;
+    border:1px solid var(--line); top:-120px; right:-120px; opacity:.6;
+  }
+  .result-card .ring2{
+    position:absolute; width:160px; height:160px; border-radius:50%;
+    background:var(--gold-soft); bottom:-80px; left:-80px; opacity:.5;
+  }
+
+  .close-modal{
+    position:absolute; top:26px; left:26px;
+    width:36px; height:36px; border-radius:50%;
+    background:var(--cream); border:1px solid var(--line);
+    display:flex; align-items:center; justify-content:center;
+    cursor:pointer; font-size:16px; color:var(--ink-soft);
+  }
+
+  .winner-crown{
+    width:88px; height:88px; border-radius:50%; margin:0 auto 18px;
+    background:conic-gradient(from 180deg, var(--gold), var(--gold-soft), var(--gold));
+    display:flex; align-items:center; justify-content:center;
+    box-shadow:var(--shadow);
+    position:relative; z-index:1;
+  }
+  .winner-crown::after{
+    content:''; position:absolute; inset:8px; border-radius:50%; background:#fff;
+  }
+  .winner-crown svg{ width:34px; height:34px; z-index:2; position:relative; }
+
+  .result-card h3{ text-align:center; font-size:14px; color:var(--ink-soft); font-weight:700; letter-spacing:.5px; margin-bottom:8px; position:relative; z-index:1; }
+  .result-card .winner-name{
+    text-align:center; font-size:30px; font-weight:800; margin-bottom:6px; position:relative; z-index:1;
+  }
+  .result-card .winner-score{
+    text-align:center; font-size:14px; color:var(--ink-soft); margin-bottom:32px; position:relative; z-index:1;
+  }
+  .result-card .winner-score b{ color:var(--gold); }
+
+  .reasons{
+    display:flex; flex-direction:column; gap:14px; position:relative; z-index:1;
+  }
+  .reason-item{
+    display:flex; gap:16px; align-items:flex-start;
+    background:var(--cream); border:1px solid var(--line);
+    border-radius:24px; padding:16px 20px;
+  }
+  .reason-num{
+    width:32px; height:32px; border-radius:50%; flex-shrink:0;
+    background:var(--white); border:2px solid var(--gold);
+    display:flex; align-items:center; justify-content:center;
+    font-weight:800; font-size:13px; color:var(--gold);
+  }
+  .reason-text{ font-size:14.5px; line-height:1.9; color:var(--ink); }
+  .reason-text b{ color:var(--ink); }
+
+  .score-bar-wrap{
+    margin-top:30px; position:relative; z-index:1;
+  }
+  .score-bar-row{ display:flex; align-items:center; gap:14px; margin-bottom:10px; }
+  .score-bar-row .lbl{ width:110px; font-size:13px; font-weight:700; flex-shrink:0; }
+  .score-bar-track{
+    flex:1; height:14px; border-radius:var(--radius-xl); background:var(--silver);
+    overflow:hidden; position:relative;
+  }
+  .score-bar-fill{
+    height:100%; border-radius:var(--radius-xl);
+    transition: width 1s cubic-bezier(.2,.8,.2,1);
+    width:0%;
+  }
+  .score-bar-fill.a{ background:linear-gradient(90deg,#3B3F4A,#22262E); }
+  .score-bar-fill.b{ background:linear-gradient(90deg,var(--gold),#8f6f3a); }
+  .score-bar-val{ width:34px; font-size:13px; font-weight:800; text-align:left; }
+
+  .restart-btn{
+    display:block; margin:36px auto 0;
+    background:transparent; border:1.5px solid var(--line);
+    color:var(--ink-soft); padding:12px 30px; border-radius:var(--radius-xl);
+    font-size:13.5px; font-weight:700; cursor:pointer; position:relative; z-index:1;
+  }
+  .restart-btn:hover{ border-color:var(--ink); color:var(--ink); }
+
+  .toast{
+    position:fixed; bottom:32px; right:50%; transform:translateX(50%) translateY(20px);
+    background:var(--ink); color:#fff; padding:14px 26px; border-radius:var(--radius-xl);
+    font-size:13.5px; font-weight:600; box-shadow:var(--shadow);
+    opacity:0; pointer-events:none; transition:.3s; z-index:60;
+  }
+  .toast.show{ opacity:1; transform:translateX(50%) translateY(0); }
+
+  /* ===== device block screen (mobile / tablet) ===== */
+  .device-block{
+    position:fixed; inset:0; z-index:300;
+    background:linear-gradient(180deg, var(--cream) 0%, #F1EEE5 100%);
+    display:flex; align-items:center; justify-content:center;
+    padding:32px; text-align:center;
+  }
+  .device-block .db-card{
+    background:var(--white); border:1px solid var(--line);
+    border-radius:32px; box-shadow:var(--shadow);
+    padding:44px 30px; max-width:420px; width:100%;
+  }
+  .device-block .db-icon{
+    width:72px; height:72px; border-radius:50%; margin:0 auto 20px;
+    background:var(--gold-soft); display:flex; align-items:center; justify-content:center;
+  }
+  .device-block .db-icon svg{ width:32px; height:32px; }
+  .device-block h2{ font-size:19px; font-weight:800; margin-bottom:10px; }
+  .device-block p{ font-size:14px; color:var(--ink-soft); line-height:1.9; }
+
+  /* ===== password gate ===== */
+  .auth-gate{
+    position:fixed; inset:0; z-index:200;
+    background:linear-gradient(180deg, var(--cream) 0%, #F1EEE5 100%);
+    display:flex; align-items:center; justify-content:center;
+    padding:32px;
+  }
+  .auth-card{
+    background:var(--white); border:1px solid var(--line);
+    border-radius:32px; box-shadow:var(--shadow);
+    padding:48px 42px; width:100%; max-width:400px; text-align:center;
+  }
+  .auth-mark{
+    width:60px; height:60px; border-radius:50%; margin:0 auto 20px;
+    background:conic-gradient(from 220deg, var(--gold) 0deg, var(--gold-soft) 160deg, var(--white) 220deg, var(--silver) 360deg);
+    box-shadow:var(--shadow-sm); position:relative;
+  }
+  .auth-mark::after{ content:''; position:absolute; inset:10px; border-radius:50%; background:var(--white); }
+  .auth-card h2{ font-size:19px; font-weight:800; margin-bottom:8px; }
+  .auth-card p{ font-size:13.5px; color:var(--ink-soft); margin-bottom:26px; }
+  .auth-input-wrap{ position:relative; margin-bottom:16px; }
+  .auth-input{
+    width:100%; padding:14px 18px; border-radius:var(--radius-xl);
+    border:1.5px solid var(--line); font-size:15px; font-family:inherit;
+    background:var(--cream); color:var(--ink); text-align:center;
+    outline:none; transition:.2s;
+  }
+  .auth-input:focus{ border-color:var(--gold); background:var(--white); }
+  .auth-error{
+    font-size:13px; color:#B23B3B; margin-bottom:14px; min-height:18px;
+    font-weight:600; display:none;
+  }
+  .auth-error.show{ display:block; }
+  .auth-btn{
+    width:100%; background:var(--ink); color:#fff; border:none;
+    padding:14px; border-radius:var(--radius-xl);
+    font-size:14.5px; font-weight:800; cursor:pointer; font-family:inherit;
+  }
+  .auth-btn:hover{ opacity:.92; }
+
+  /* ===== main content hidden until unlocked ===== */
+  #mainContent{ display:none; }
+  #mainContent.unlocked{ display:block; }
+
+  /* ===== fullscreen file viewer ===== */
+  .file-viewer{
+    position:fixed; inset:0; z-index:150;
+    background:#22262E;
+    display:none; flex-direction:column;
+  }
+  .file-viewer.show{ display:flex; }
+  .fv-topbar{
+    display:flex; align-items:center; justify-content:space-between;
+    padding:14px 22px; background:var(--ink); color:#fff;
+    flex-shrink:0;
+  }
+  .fv-back{
+    display:flex; align-items:center; gap:10px;
+    background:rgba(255,255,255,0.1); border:1px solid rgba(255,255,255,0.18);
+    color:#fff; padding:10px 20px; border-radius:var(--radius-xl);
+    font-size:13.5px; font-weight:700; cursor:pointer; font-family:inherit;
+    transition:.2s;
+  }
+  .fv-back:hover{ background:rgba(255,255,255,0.18); }
+  .fv-title{ font-size:14px; font-weight:700; display:flex; align-items:center; gap:8px; }
+  .fv-title .dot{ width:8px; height:8px; border-radius:50%; background:#4CAF6D; }
+  .fv-zoom-controls{ display:flex; align-items:center; gap:8px; }
+  .fv-zoom-btn{
+    width:36px; height:36px; border-radius:50%;
+    background:rgba(255,255,255,0.1); border:1px solid rgba(255,255,255,0.18);
+    color:#fff; font-size:17px; font-weight:800; cursor:pointer;
+    display:flex; align-items:center; justify-content:center; font-family:inherit;
+  }
+  .fv-zoom-btn:hover{ background:rgba(255,255,255,0.18); }
+  .fv-zoom-level{ font-size:12.5px; color:rgba(255,255,255,0.75); width:44px; text-align:center; font-weight:700; }
+  .fv-body{
+    flex:1; overflow:auto; display:flex; align-items:flex-start; justify-content:center;
+    padding:24px; background:#525659;
+  }
+  .fv-body embed{
+    border:none; background:#fff; box-shadow:0 10px 40px rgba(0,0,0,0.4);
+    transform-origin:top center; flex-shrink:0;
+    width:900px; height:1270px;
+    transition:transform .15s ease;
+  }
+</style>
+</head>
+<body>
+
+<!-- ================= PASSWORD GATE ================= -->
+<div class="auth-gate" id="authGate">
+  <div class="auth-card">
+    <div class="auth-mark"></div>
+    <h2>ورود به سامانهٔ داوری</h2>
+    <p>برای دسترسی، رمز عبور را وارد کنید</p>
+    <div class="auth-input-wrap">
+      <input type="password" class="auth-input" id="authInput" placeholder="رمز عبور" autocomplete="off">
+    </div>
+    <div class="auth-error" id="authError">رمز عبور اشتباه است</div>
+    <button class="auth-btn" id="authBtn" type="button">ورود</button>
+  </div>
+</div>
+
+<!-- ================= DEVICE BLOCK (mobile/tablet) ================= -->
+<div class="device-block" id="deviceBlock" style="display:none;">
+  <div class="db-card">
+    <div class="db-icon">
+      <svg viewBox="0 0 24 24" fill="none" stroke="#AD8A52" stroke-width="1.8"><rect x="4" y="2" width="16" height="20" rx="2"/><path d="M9 18h6"/><path d="M2 12h4M18 12h4" stroke="#22262E" opacity="0"/></svg>
+    </div>
+    <h2>فقط قابل استفاده در دسکتاپ</h2>
+    <p>این سامانه فقط برای نمایشگرهای دسکتاپ طراحی شده است. لطفاً برای ورود، از یک رایانهٔ رومیزی یا لپ‌تاپ استفاده کنید.</p>
+  </div>
+</div>
+
+<!-- ================= FULLSCREEN FILE VIEWER ================= -->
+<div class="file-viewer" id="fileViewer">
+  <div class="fv-topbar">
+    <button class="fv-back" id="fvBack" type="button">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M5 12l6-6M5 12l6 6"/></svg>
+      بازگشت به صفحه اصلی
+    </button>
+    <div class="fv-title"><span class="dot"></span><span id="fvTitle">—</span></div>
+    <div class="fv-zoom-controls">
+      <button class="fv-zoom-btn" id="fvZoomOut" type="button">−</button>
+      <span class="fv-zoom-level" id="fvZoomLevel">۱۰۰٪</span>
+      <button class="fv-zoom-btn" id="fvZoomIn" type="button">+</button>
+    </div>
+  </div>
+  <div class="fv-body">
+    <embed id="fvEmbed" src="" type="application/pdf" />
+  </div>
+</div>
+
+<div id="mainContent">
+
+<div class="deco deco-1"></div>
+<div class="deco deco-2"></div>
+<div class="deco deco-3"></div>
+<div class="deco deco-4"></div>
+
+<div class="wrap">
+
+  <header>
+    <div class="brand">
+      <div class="brand-mark"></div>
+      <div>
+        <h1>داوری تحقیق دیپ‌سیک</h1>
+        <p>مقایسهٔ دو گزارش پژوهشی و انتخاب برتر بر پایهٔ معیارهای شفاف</p>
+      </div>
+    </div>
+    <div class="status-pill" id="statusPill">
+      <span class="status-dot" id="statusDot"></span>
+      <span id="statusText">در انتظار بارگذاری فایل‌ها</span>
+    </div>
+  </header>
+
+  <section class="stage">
+    <div class="file-col left">
+      <div class="tag">A</div>
+      <h2>فایل تحقیقاتی اول</h2>
+      <div class="sub">فایل PDF سمت چپ را برای بررسی بارگذاری کنید</div>
+      <div class="dropzone" id="dropA" onclick="document.getElementById('inputA').click()">
+        <div class="dz-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#22262E" stroke-width="1.6"><path d="M12 3v12m0 0-4-4m4 4 4-4M5 21h14"/></svg>
+        </div>
+        <div class="dz-text">فایل PDF را رها کنید یا انتخاب کنید</div>
+        <div class="dz-sub">فقط فرمت PDF · حداکثر ۵۰ مگابایت</div>
+        <button class="dz-btn" type="button">انتخاب فایل</button>
+      </div>
+      <input type="file" id="inputA" accept="application/pdf">
+    </div>
+
+    <div class="connector">
+      <div class="connector-inner">در برابر</div>
+    </div>
+
+    <div class="file-col right">
+      <div class="tag">B</div>
+      <h2>فایل تحقیقاتی دوم</h2>
+      <div class="sub">فایل PDF سمت راست را برای بررسی بارگذاری کنید</div>
+      <div class="dropzone" id="dropB" onclick="document.getElementById('inputB').click()">
+        <div class="dz-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#22262E" stroke-width="1.6"><path d="M12 3v12m0 0-4-4m4 4 4-4M5 21h14"/></svg>
+        </div>
+        <div class="dz-text">فایل PDF را رها کنید یا انتخاب کنید</div>
+        <div class="dz-sub">فقط فرمت PDF · حداکثر ۵۰ مگابایت</div>
+        <button class="dz-btn" type="button">انتخاب فایل</button>
+      </div>
+      <input type="file" id="inputB" accept="application/pdf">
+    </div>
+  </section>
+
+  <section class="criteria-section">
+    <div class="criteria-head">
+      <div class="eyebrow">چک‌لیست داوری</div>
+      <h2>هر فایل را جداگانه بررسی کنید</h2>
+      <p>برای هر تحقیق، گزینه‌هایی که در آن فایل مشاهده کردید را تیک بزنید</p>
+    </div>
+
+    <div class="criteria-grid">
+      <div class="crit-list left">
+        <div class="col-title left">
+          <div class="badge">A</div>
+          <span class="name">فایل اول</span>
+          <span class="count" id="countA">۰ از ۱۰</span>
+        </div>
+        <div id="listA"></div>
+      </div>
+
+      <div class="crit-list right">
+        <div class="col-title right">
+          <div class="badge">B</div>
+          <span class="name">فایل دوم</span>
+          <span class="count" id="countB">۰ از ۱۰</span>
+        </div>
+        <div id="listB"></div>
+      </div>
+    </div>
+
+    <div class="verdict-cta">
+      <button class="verdict-btn" id="verdictBtn" disabled>
+        <span class="circle-ico">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4"><path d="M20 6 9 17l-5-5"/></svg>
+        </span>
+        صدور رأی نهایی داوری
+      </button>
+    </div>
+  </section>
+
+</div>
+
+<div class="overlay" id="overlay">
+  <div class="result-card">
+    <div class="ring"></div>
+    <div class="ring2"></div>
+    <div class="close-modal" onclick="closeModal()">✕</div>
+
+    <div class="winner-crown">
+      <svg viewBox="0 0 24 24" fill="none" stroke="#AD8A52" stroke-width="1.8"><path d="M3 8l4 3 5-6 5 6 4-3-2 10H5L3 8Z"/></svg>
+    </div>
+    <h3>برندهٔ داوری</h3>
+    <div class="winner-name" id="winnerName">—</div>
+    <div class="winner-score" id="winnerScore">—</div>
+
+    <div class="score-bar-wrap">
+      <div class="score-bar-row">
+        <div class="lbl">فایل اول</div>
+        <div class="score-bar-track"><div class="score-bar-fill a" id="barA"></div></div>
+        <div class="score-bar-val" id="valA">۰</div>
+      </div>
+      <div class="score-bar-row">
+        <div class="lbl">فایل دوم</div>
+        <div class="score-bar-track"><div class="score-bar-fill b" id="barB"></div></div>
+        <div class="score-bar-val" id="valB">۰</div>
+      </div>
+    </div>
+
+    <div class="reasons" id="reasons"></div>
+
+    <button class="restart-btn" onclick="closeModal()">بازگشت به داوری</button>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+</div><!-- /#mainContent -->
+
+<script>
+/* ================= criteria definitions ================= */
+const CRITERIA = [
+  { key:'promo',    label:'استفاده از تصاویر تبلیغاتی یا گرافیک بصری معرفی' },
+  { key:'hidden',    label:'اشاره به نکات کلیدی و مخفی/کمتردیده‌شده' },
+  { key:'design',    label:'طراحی و صفحه‌آرایی حرفه‌ای مستند' },
+  { key:'sources',   label:'ارجاع و منابع علمی معتبر' },
+  { key:'benchmark', label:'ارائهٔ داده و بنچمارک عملکردی' },
+  { key:'arch',      label:'توضیح معماری فنی مدل' },
+  { key:'compare',   label:'مقایسه با سایر مدل‌های هوش مصنوعی' },
+  { key:'summary',   label:'وجود خلاصهٔ مدیریتی/اجرایی' },
+  { key:'lang',      label:'نگارش روان و قابل‌فهم' },
+  { key:'structure', label:'ساختار منطقی فصل‌بندی‌شده' },
+];
+
+const REASON_TEMPLATES = {
+  promo:    'از تصاویر تبلیغاتی و بصری برای معرفی جذاب‌تر محتوا بهره برده است',
+  hidden:   'نکات کلیدی و کمتردیده‌شده‌ای را که در نگاه اول مشخص نیست، آشکار کرده است',
+  design:   'طراحی و صفحه‌آرایی حرفه‌ای‌تری نسبت به فایل رقیب ارائه داده است',
+  sources:  'به منابع و ارجاعات علمی معتبرتری استناد کرده است',
+  benchmark:'داده‌ها و بنچمارک‌های عملکردی دقیق‌تری را گزارش کرده است',
+  arch:     'معماری فنی مدل را با جزئیات بیشتری تشریح کرده است',
+  compare:  'مقایسهٔ کامل‌تری با سایر مدل‌های هوش مصنوعی ارائه داده است',
+  summary:  'خلاصهٔ مدیریتی روشنی در اختیار خواننده قرار داده است',
+  lang:     'نگارشی روان‌تر و قابل‌فهم‌تر داشته است',
+  structure:'ساختار فصل‌بندی منطقی‌تر و منسجم‌تری دارد',
+};
+
+let state = { fileA:null, fileB:null, checks:{A:{}, B:{}} };
+
+/* ================= render checklists ================= */
+function renderList(side){
+  const container = document.getElementById('list'+side);
+  container.innerHTML = '';
+  CRITERIA.forEach(c=>{
+    const item = document.createElement('div');
+    item.className = 'crit-item';
+    item.innerHTML = `
+      <div class="checkbox"><svg viewBox="0 0 24 24" fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></div>
+      <div class="crit-label">${c.label}</div>
+    `;
+    item.addEventListener('click', ()=>{
+      const now = !state.checks[side][c.key];
+      state.checks[side][c.key] = now;
+      item.classList.toggle('on', now);
+      item.querySelector('.checkbox').classList.toggle('checked', now);
+      updateCounts();
+    });
+    container.appendChild(item);
+  });
+}
+renderList('A');
+renderList('B');
+
+function toFa(n){
+  const map = ['۰','۱','۲','۳','۴','۵','۶','۷','۸','۹'];
+  return String(n).split('').map(d=> map[d] ?? d).join('');
+}
+
+function updateCounts(){
+  const cA = Object.values(state.checks.A).filter(Boolean).length;
+  const cB = Object.values(state.checks.B).filter(Boolean).length;
+  document.getElementById('countA').textContent = `${toFa(cA)} از ۱۰`;
+  document.getElementById('countB').textContent = `${toFa(cB)} از ۱۰`;
+  checkReady();
+}
+
+/* ================= file handling ================= */
+function setupUpload(side, inputId, dropId){
+  const input = document.getElementById(inputId);
+  const drop = document.getElementById(dropId);
+
+  input.addEventListener('change', e=>{
+    const file = e.target.files[0];
+    if(file) loadFile(side, file, drop);
+    input.value = '';
+  });
+
+  drop.addEventListener('dragover', e=>{ e.preventDefault(); drop.style.borderColor='var(--gold)'; });
+  drop.addEventListener('dragleave', ()=>{ drop.style.borderColor=''; });
+  drop.addEventListener('drop', e=>{
+    e.preventDefault();
+    drop.style.borderColor='';
+    const file = e.dataTransfer.files[0];
+    if(file && file.type === 'application/pdf'){
+      loadFile(side, file, drop);
+    } else {
+      showToast('لطفاً فقط فایل PDF بارگذاری کنید');
+    }
+  });
+}
+
+function loadFile(side, file, drop){
+  if(file.type !== 'application/pdf'){
+    showToast('لطفاً فقط فایل PDF بارگذاری کنید');
+    return;
+  }
+  if(state['file'+side] && state['file'+side].url){
+    URL.revokeObjectURL(state['file'+side].url);
+  }
+  const url = URL.createObjectURL(file);
+  state['file'+side] = { name:file.name, url };
+
+  drop.style.borderColor = '';
+  drop.classList.add('filled');
+  drop.onclick = null;
+  drop.innerHTML = `
+    <div class="preview-frame">
+      <div class="pv-bar">
+        <div class="pv-name"><span class="dot"></span>${escapeHtml(file.name)}</div>
+        <div style="display:flex; align-items:center; gap:8px;">
+          <div class="pv-expand" title="مشاهده با بزرگنمایی">⛶</div>
+          <div class="pv-remove" title="حذف فایل">✕</div>
+        </div>
+      </div>
+      <embed src="${url}#toolbar=0&navpanes=0" type="application/pdf" />
+    </div>
+  `;
+  drop.querySelector('.pv-remove').addEventListener('click', ev=>{
+    ev.stopPropagation();
+    removeFile(side, drop);
+  });
+  drop.querySelector('.pv-expand').addEventListener('click', ev=>{
+    ev.stopPropagation();
+    openFileViewer(side);
+  });
+
+  showToast(`فایل ${side === 'A' ? 'اول' : 'دوم'} با موفقیت بارگذاری شد`);
+  checkReady();
+}
+
+function removeFile(side, drop){
+  if(state['file'+side] && state['file'+side].url){
+    URL.revokeObjectURL(state['file'+side].url);
+  }
+  state['file'+side] = null;
+  drop.classList.remove('filled');
+  drop.innerHTML = `
+    <div class="dz-icon">
+      <svg viewBox="0 0 24 24" fill="none" stroke="#22262E" stroke-width="1.6"><path d="M12 3v12m0 0-4-4m4 4 4-4M5 21h14"/></svg>
+    </div>
+    <div class="dz-text">فایل PDF را رها کنید یا انتخاب کنید</div>
+    <div class="dz-sub">فقط فرمت PDF · حداکثر ۵۰ مگابایت</div>
+    <button class="dz-btn" type="button">انتخاب فایل</button>
+  `;
+  drop.onclick = ()=> document.getElementById('input'+side).click();
+  checkReady();
+}
+
+function escapeHtml(str){
+  const d = document.createElement('div');
+  d.textContent = str;
+  return d.innerHTML;
+}
+
+setupUpload('A','inputA','dropA');
+setupUpload('B','inputB','dropB');
+
+/* ================= status + ready state ================= */
+function checkReady(){
+  const pill = document.getElementById('statusPill');
+  const text = document.getElementById('statusText');
+  const btn = document.getElementById('verdictBtn');
+
+  const filesReady = state.fileA && state.fileB;
+
+  if(filesReady){
+    pill.classList.add('ready');
+    text.textContent = 'هر دو فایل بارگذاری شدند — چک‌لیست را تکمیل کنید';
+  } else {
+    pill.classList.remove('ready');
+    text.textContent = 'در انتظار بارگذاری فایل‌ها';
+  }
+
+  btn.disabled = !filesReady;
+}
+
+/* ================= toast ================= */
+let toastTimer;
+function showToast(msg){
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(()=> t.classList.remove('show'), 2600);
+}
+
+/* ================= verdict logic ================= */
+document.getElementById('verdictBtn').addEventListener('click', renderVerdict);
+
+function renderVerdict(){
+  const scoreA = Object.values(state.checks.A).filter(Boolean).length;
+  const scoreB = Object.values(state.checks.B).filter(Boolean).length;
+
+  const nameA = state.fileA ? state.fileA.name : 'فایل اول';
+  const nameB = state.fileB ? state.fileB.name : 'فایل دوم';
+
+  const overlay = document.getElementById('overlay');
+  const winnerName = document.getElementById('winnerName');
+  const winnerScore = document.getElementById('winnerScore');
+  const reasonsBox = document.getElementById('reasons');
+
+  document.getElementById('valA').textContent = toFa(scoreA);
+  document.getElementById('valB').textContent = toFa(scoreB);
+
+  requestAnimationFrame(()=>{
+    document.getElementById('barA').style.width = (scoreA/10*100)+'%';
+    document.getElementById('barB').style.width = (scoreB/10*100)+'%';
+  });
+
+  reasonsBox.innerHTML = '';
+
+  if(scoreA === scoreB){
+    winnerName.textContent = 'نتیجه مساوی';
+    winnerScore.textContent = `هر دو فایل با امتیاز ${toFa(scoreA)} از ۱۰ برابر هستند`;
+    const item = document.createElement('div');
+    item.className = 'reason-item';
+    item.innerHTML = `
+      <div class="reason-num">=</div>
+      <div class="reason-text">هر دو فایل در چک‌لیست داوری دقیقاً به یک اندازه معیار را برآورده کرده‌اند. برای تعیین برنده، تیک‌های بیشتری متناسب با محتوای واقعی هر فایل بزنید.</div>
+    `;
+    reasonsBox.appendChild(item);
+  } else {
+    const winnerSide = scoreA > scoreB ? 'A' : 'B';
+    const loserSide = winnerSide === 'A' ? 'B' : 'A';
+    const winnerFileName = winnerSide === 'A' ? nameA : nameB;
+    const winnerScoreNum = winnerSide === 'A' ? scoreA : scoreB;
+    const loserScoreNum = winnerSide === 'A' ? scoreB : scoreA;
+
+    winnerName.textContent = winnerSide === 'A' ? 'فایل اول برنده شد' : 'فایل دوم برنده شد';
+    winnerScore.innerHTML = `با امتیاز <b>${toFa(winnerScoreNum)}</b> در برابر <b>${toFa(loserScoreNum)}</b> — «${escapeHtml(winnerFileName)}»`;
+
+    // reasons: criteria checked for winner but NOT for loser
+    const winningReasons = CRITERIA.filter(c=>
+      state.checks[winnerSide][c.key] && !state.checks[loserSide][c.key]
+    );
+
+    let reasonsToShow = winningReasons;
+    if(reasonsToShow.length === 0){
+      // fallback: winner simply has more checked items overall, list top checked ones
+      reasonsToShow = CRITERIA.filter(c=> state.checks[winnerSide][c.key]);
+    }
+
+    if(reasonsToShow.length === 0){
+      const item = document.createElement('div');
+      item.className = 'reason-item';
+      item.innerHTML = `<div class="reason-num">۱</div><div class="reason-text">این فایل بر اساس امتیاز کلی داوری برتری داشت.</div>`;
+      reasonsBox.appendChild(item);
+    } else {
+      reasonsToShow.forEach((c, i)=>{
+        const item = document.createElement('div');
+        item.className = 'reason-item';
+        item.innerHTML = `
+          <div class="reason-num">${toFa(i+1)}</div>
+          <div class="reason-text"><b>${escapeHtml(winnerFileName)}</b> ${REASON_TEMPLATES[c.key]}.</div>
+        `;
+        reasonsBox.appendChild(item);
+      });
+    }
+  }
+
+  overlay.classList.add('show');
+}
+
+function closeModal(){
+  document.getElementById('overlay').classList.remove('show');
+}
+
+overlayClickClose();
+function overlayClickClose(){
+  document.getElementById('overlay').addEventListener('click', e=>{
+    if(e.target.id === 'overlay') closeModal();
+  });
+}
+
+/* ================= device gate (mobile / tablet block) ================= */
+function isMobileOrTablet(){
+  const ua = navigator.userAgent || navigator.vendor || '';
+  const uaMatch = /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini|Mobile|Tablet/i.test(ua);
+  const touchSmallScreen = ('ontouchstart' in window || navigator.maxTouchPoints > 1) && Math.min(window.innerWidth, window.innerHeight) < 1024;
+  const narrow = window.innerWidth < 1024;
+  return uaMatch || touchSmallScreen || narrow;
+}
+
+function enforceDeviceGate(){
+  const blocked = isMobileOrTablet();
+  const deviceBlock = document.getElementById('deviceBlock');
+  const authGate = document.getElementById('authGate');
+  if(blocked){
+    deviceBlock.style.display = 'flex';
+    authGate.style.display = 'none';
+    document.getElementById('mainContent').classList.remove('unlocked');
+    document.getElementById('fileViewer').classList.remove('show');
+  } else {
+    deviceBlock.style.display = 'none';
+    if(sessionStorage.getItem('judgeAuthOk')){
+      authGate.style.display = 'none';
+      document.getElementById('mainContent').classList.add('unlocked');
+    } else {
+      authGate.style.display = 'flex';
+    }
+  }
+  return blocked;
+}
+
+window.addEventListener('resize', enforceDeviceGate);
+
+/* ================= password gate ================= */
+const SITE_PASSWORD = 'Amir1391$$';
+
+function tryUnlock(){
+  if(isMobileOrTablet()){
+    enforceDeviceGate();
+    return;
+  }
+  const input = document.getElementById('authInput');
+  const error = document.getElementById('authError');
+  if(input.value === SITE_PASSWORD){
+    sessionStorage.setItem('judgeAuthOk', '1');
+    document.getElementById('authGate').style.display = 'none';
+    document.getElementById('mainContent').classList.add('unlocked');
+    error.classList.remove('show');
+  } else {
+    error.classList.add('show');
+    input.value = '';
+    input.focus();
+  }
+}
+
+document.getElementById('authBtn').addEventListener('click', tryUnlock);
+document.getElementById('authInput').addEventListener('keydown', e=>{
+  if(e.key === 'Enter') tryUnlock();
+});
+
+/* run gates on load */
+(function initGates(){
+  const blocked = enforceDeviceGate();
+  if(!blocked && sessionStorage.getItem('judgeAuthOk')){
+    document.getElementById('authGate').style.display = 'none';
+    document.getElementById('mainContent').classList.add('unlocked');
+  }
+})();
+
+/* ================= fullscreen file viewer ================= */
+let fvZoom = 100;
+
+function openFileViewer(side){
+  const file = state['file'+side];
+  if(!file) return;
+  const viewer = document.getElementById('fileViewer');
+  const embed = document.getElementById('fvEmbed');
+  const title = document.getElementById('fvTitle');
+
+  fvZoom = 100;
+  embed.style.transform = 'scale(1)';
+  document.getElementById('fvZoomLevel').textContent = toFa(100) + '٪';
+
+  title.textContent = file.name;
+  embed.src = file.url + '#toolbar=0&navpanes=0';
+  viewer.classList.add('show');
+}
+
+function closeFileViewer(){
+  document.getElementById('fileViewer').classList.remove('show');
+}
+
+document.getElementById('fvBack').addEventListener('click', closeFileViewer);
+
+document.getElementById('fvZoomIn').addEventListener('click', ()=>{
+  fvZoom = Math.min(fvZoom + 20, 300);
+  applyFvZoom();
+});
+document.getElementById('fvZoomOut').addEventListener('click', ()=>{
+  fvZoom = Math.max(fvZoom - 20, 40);
+  applyFvZoom();
+});
+function applyFvZoom(){
+  document.getElementById('fvEmbed').style.transform = `scale(${fvZoom/100})`;
+  document.getElementById('fvZoomLevel').textContent = toFa(fvZoom) + '٪';
+}
+
+document.addEventListener('keydown', e=>{
+  if(e.key === 'Escape' && document.getElementById('fileViewer').classList.contains('show')){
+    closeFileViewer();
+  }
+});
+</script>
+</body>
+</html>
